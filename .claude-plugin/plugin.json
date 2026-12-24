@@ -22,6 +22,7 @@
     "./skills/engineering/domain-modeling",
     "./skills/engineering/to-spec",
     "./skills/engineering/to-tickets",
-    "./skills/engineering/ask-matt"
+    "./skills/engineering/ask-matt",
+    "./skills/engineering/setup-matt-pocock-skills"
   ]
 }

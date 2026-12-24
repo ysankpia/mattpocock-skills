@@ -10,6 +10,7 @@ echo "== 1/5 skill whitelist =="
 expected="$(cat <<'EOF'
 skills/engineering/ask-matt
 skills/engineering/domain-modeling
+skills/engineering/setup-matt-pocock-skills
 skills/engineering/to-spec
 skills/engineering/to-tickets
 skills/productivity/grill-me
@@ -19,7 +20,7 @@ EOF
 )"
 actual="$(find skills -type f -name SKILL.md | sed 's|/SKILL.md$||' | sort)"
 if [ "$actual" = "$expected" ]; then
-  echo "PASS: exactly 7 whitelisted skill directories"
+  echo "PASS: exactly 8 whitelisted skill directories"
 else
   echo "FAIL: skills do not match the whitelist"
   echo "--- expected ---"
@@ -254,7 +255,7 @@ PY
 fi
 
 echo "== 4/5 deleted skill keywords =="
-pattern='setup-matt-pocock-skills|grill-with-docs|wayfinder|implement-spec|improve-codebase-architecture|diagnosing-bugs|to-questionnaire'
+pattern='grill-with-docs|wayfinder|implement-spec|improve-codebase-architecture|diagnosing-bugs|to-questionnaire'
 tmp="$(mktemp)"
 trap 'rm -f "$tmp" "$tmp.rg" "$tmp.ask"' EXIT
 awk '

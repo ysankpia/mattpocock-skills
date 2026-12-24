@@ -14,6 +14,10 @@ For codebase research, architecture, prototyping, implementation, TDD, code revi
 
 Before describing a skill or skipping it, read its `SKILL.md`. The summaries here are for orientation only.
 
+## Precondition
+
+Run `/setup-matt-pocock-skills` once per repository before the first planning flow.
+
 ## Main flow
 
 `/grill-me` -> `/domain-modeling` (optional) -> `/to-spec` -> `/to-tickets` -> hand off to `pstack`.
@@ -24,6 +28,7 @@ Keep the planning chain in one context window. Hand off to pstack when the ticke
 
 | Skill | Use it when |
 | --- | --- |
+| `/setup-matt-pocock-skills` | You are preparing a repository before the first planning flow. |
 | `/grilling` | You want the raw interview primitive: rounds, frontier, facts found by the agent, decisions made by you. |
 | `/grill-me` | You are starting a 0 to 1 plan and want a stateless interview that sharpens it. |
 | `/domain-modeling` | You need shared domain terms and a root `GLOSSARY.md`. Optional on the main flow. |
