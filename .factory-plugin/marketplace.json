@@ -1,0 +1,15 @@
+{
+  "name": "mattpocock-skills",
+  "description": "A trimmed 0 to 1 planning skill pack for Factory Droid.",
+  "owner": {
+    "name": "Matt Pocock"
+  },
+  "plugins": [
+    {
+      "name": "mattpocock-skills",
+      "description": "Grilling, domain modeling, spec, tickets, and handoff for 0 to 1 planning, with execution handed to pstack.",
+      "source": "./",
+      "category": "planning"
+    }
+  ]
+}
