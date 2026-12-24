@@ -1,43 +1,24 @@
 ---
 name: domain-modeling
-description: Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR.
+description: "Build and sharpen a project's domain model. Use when discussing codebase terminology or writing or editing GLOSSARY.md."
 ---
 
 # Domain Modeling
 
-Actively build and sharpen the project's domain model as you design. This is the *active* discipline: challenging terms, inventing edge-case scenarios, and writing the glossary and decisions down the moment they crystallise. (Merely *reading* `GLOSSARY.md` for vocabulary is not this skill: that's a one-line habit any skill can do. This skill is for when you're changing the model, not just consuming it.)
+Actively build and sharpen the project's domain model as you design. Challenge terms, invent edge-case scenarios, and write resolved terms to the glossary as they crystallise. Reading `GLOSSARY.md` for vocabulary is not this skill. This skill is for changing the model, not just consuming it.
 
-## File structure
+## One glossary at the repository root
 
-Most repos have a single [bounded context](https://martinfowler.com/bliki/BoundedContext.html), in the DDD sense:
+Maintain one `GLOSSARY.md` at the repository root. Do not create any other glossary or decision files.
 
-```
-/
-├── GLOSSARY.md
-├── docs/
-│   └── adr/
-│       ├── 0001-event-sourced-orders.md
-│       └── 0002-postgres-for-write-model.md
-└── src/
-```
+Create `GLOSSARY.md` lazily when the first term is resolved. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
 
-If a `GLOSSARY-MAP.md` exists at the root, the repo has multiple contexts. The map points to where each one lives:
+Each entry is limited to a one or two sentence definition plus an `_Avoid_` list:
 
-```
-/
-├── GLOSSARY-MAP.md
-├── docs/
-│   └── adr/                          ← system-wide decisions
-├── src/
-│   ├── ordering/
-│   │   ├── GLOSSARY.md
-│   │   └── docs/adr/                 ← context-specific decisions
-│   └── billing/
-│       ├── GLOSSARY.md
-│       └── docs/adr/
-```
+- A one or two sentence definition of what the term is.
+- An `_Avoid_` line listing the synonyms and near-misses the project must not use.
 
-Create files lazily: only when you have something to write. If no `GLOSSARY.md` exists, create one when the first term is resolved. If no `docs/adr/` exists, create it when the first ADR is needed.
+The glossary is a lint target. Keep each entry short, canonical, and stable enough for a term check to enforce. Never write specs, implementation details, or meeting notes into `GLOSSARY.md`. It is a glossary and nothing else.
 
 ## During the session
 
@@ -51,7 +32,7 @@ When the user uses vague or overloaded terms, propose a precise canonical term. 
 
 ### Qualify generic nouns
 
-When a generic noun (action, event, status, type) would mean two things in one context, **qualify** it with the concept that owns it: **Message Action**, not **Action**. Across contexts, leave it bare: the context already **qualifies** it.
+When a generic noun (action, event, status, type) would mean two things in one context, qualify it with the concept that owns it: **Message Action**, not **Action**.
 
 ### Discuss concrete scenarios
 
@@ -63,16 +44,4 @@ When the user states how something works, check whether the code agrees. If you 
 
 ### Update GLOSSARY.md inline
 
-When a term is resolved, update `GLOSSARY.md` right there. Don't batch these up: capture them as they happen. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
-
-`GLOSSARY.md` should be totally devoid of implementation details. Do not treat `GLOSSARY.md` as a spec, a scratch pad, or a repository for implementation decisions. It is a glossary and nothing else.
-
-### Offer ADRs sparingly
-
-Only offer to create an ADR when all three are true:
-
-1. **Hard to reverse**: the cost of changing your mind later is meaningful
-2. **Surprising without context**: a future reader will wonder "why did they do it this way?"
-3. **The result of a real trade-off**: there were genuine alternatives and you picked one for specific reasons
-
-If any of the three is missing, skip the ADR. Use the format in [ADR-FORMAT.md](./ADR-FORMAT.md).
+When a term is resolved, update `GLOSSARY.md` right there. Do not batch these up. Capture terms as they happen.

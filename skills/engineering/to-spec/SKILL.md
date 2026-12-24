@@ -1,22 +1,24 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: "Turn the current conversation into a spec and publish it as a GitHub issue: no interview, just synthesis of what you have already discussed."
 disable-model-invocation: true
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
-
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+This skill turns the current conversation and codebase understanding into a spec. Do not interview the user and do not reopen decisions already settled. Synthesize only what the conversation has established. If a decision is still open, record it under Further Notes instead of interviewing the user.
 
 ## Process
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
+1. Explore the repository if you have not already. Use the project's domain glossary vocabulary throughout the spec.
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
+2. Define the seams at which you will test the feature before writing prose. Prefer existing seams, and use the highest seam available. If a new seam is needed, propose it at the highest point you can. Fewer seams are better, and one seam is ideal. Confirm the seams with the user.
 
-Check with the user that these seams match their expectations.
+3. Write the spec with the template below.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+4. Publish the spec:
+   - Default: create a GitHub issue with `gh issue create --title "<spec title>" --body-file <path>`. Check that `gh` is authenticated and the repository has a GitHub remote first.
+   - If the repository has no GitHub remote, or the user asks for local output: print the spec in the conversation or write it to `.tmp/specs/<slug>.md`. `.tmp/` is git-ignored. Never write the spec into `docs/` or commit it to the repository.
+
+## Spec template
 
 <spec-template>
 
@@ -40,11 +42,15 @@ A LONG, numbered list of user stories. Each user story should be in the format o
 
 This list of user stories should be extremely extensive and cover all aspects of the feature.
 
+## Test Seams
+
+The seams at which the feature will be tested. Name the existing seam to use, or the highest new seam to add. State why fewer seams are better here.
+
 ## Implementation Decisions
 
 A list of implementation decisions that were made. This can include:
 
-- The modules that will be built/modified
+- The modules that will be built or modified
 - The interfaces of those modules that will be modified
 - Technical clarifications from the developer
 - Architectural decisions
@@ -62,14 +68,14 @@ A list of testing decisions that were made. Include:
 
 - A description of what makes a good test (only test external behavior, not implementation details)
 - Which modules will be tested
-- Prior art for the tests (i.e. similar types of tests in the codebase)
+- Prior art for the tests (that is, similar types of tests in the codebase)
 
-## Out of Scope
+## Non-goals
 
-A description of the things that are out of scope for this spec.
+An explicit list of what this spec does not do. Name the boundaries and the tempting work that is out of scope.
 
 ## Further Notes
 
-Any further notes about the feature.
+Any further notes about the feature, including open decisions that were not settled.
 
 </spec-template>
