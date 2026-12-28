@@ -6,17 +6,19 @@ disable-model-invocation: true
 
 This skill turns the current conversation and codebase understanding into a spec. Do not interview the user and do not reopen decisions already settled. Synthesize only what the conversation has established. If a decision is still open, record it under Further Notes instead of interviewing the user.
 
+Skip this skill when the requirement is simple enough to plan without a full spec. A spec issue is a planning artifact, not a long-term architecture document.
+
 ## Process
 
-1. Explore the repository if you have not already. Use the project's domain glossary vocabulary throughout the spec.
+1. Explore the repository if you have not already. Use the project's existing terminology from its main document, `ARCHITECTURE.md` at the repository root, or another authoritative source the user names. Do not create `GLOSSARY.md` or ADRs.
 
-2. Define the seams at which you will test the feature before writing prose. Prefer existing seams, and use the highest seam available. If a new seam is needed, propose it at the highest point you can. Fewer seams are better, and one seam is ideal. Confirm the seams with the user.
+2. Define the seams at which you will test the feature before writing prose. Prefer existing seams, and use the highest seam available. If a new seam is needed, propose it at the highest point you can. Fewer seams are better, and one seam is ideal. Confirm the seams with the user only when the seam choice is genuinely uncertain or a new seam is proposed; do not add a confirmation gate when the seam is obvious.
 
 3. Write the spec with the template below.
 
 4. Publish the spec:
-   - Default: create a GitHub issue with `gh issue create --title "<spec title>" --body-file <path>`. Check that `gh` is authenticated and the repository has a GitHub remote first.
-   - If the repository has no GitHub remote, or the user asks for local output: print the spec in the conversation or write it to `.tmp/specs/<slug>.md`. `.tmp/` is git-ignored. Never write the spec into `docs/` or commit it to the repository.
+   - Default: create a GitHub issue with `gh issue create --title "<spec title>" --body-file -` (pipe the body through stdin). Check that `gh` is authenticated and the repository has a GitHub remote first.
+   - If the repository has no GitHub remote, or the user asks for local output: print the spec in the conversation. Write it to `.tmp/specs/<slug>.md` only when the user explicitly asks for a file. `.tmp/` is git-ignored. Never write the spec into `docs/` or commit it to the repository.
 
 ## Spec template
 
@@ -44,7 +46,7 @@ This list of user stories should be extremely extensive and cover all aspects of
 
 ## Test Seams
 
-The seams at which the feature will be tested. Name the existing seam to use, or the highest new seam to add. State why fewer seams are better here.
+Include this section only when the seam choice is non-obvious or a new seam is proposed. Name the existing seam to use, or the highest new seam to add. State why fewer seams are better here.
 
 ## Implementation Decisions
 

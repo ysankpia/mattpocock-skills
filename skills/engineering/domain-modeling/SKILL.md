@@ -1,30 +1,30 @@
 ---
 name: domain-modeling
-description: "Build and sharpen a project's domain model. Use when discussing codebase terminology or writing or editing GLOSSARY.md."
+description: "Sharpen a project's domain language during planning: challenge terms, probe edge cases, and carry resolved terms into the current spec. Never creates GLOSSARY.md or ADRs."
 ---
 
 # Domain Modeling
 
-Actively build and sharpen the project's domain model as you design. Challenge terms, invent edge-case scenarios, and write resolved terms to the glossary as they crystallise. Reading `GLOSSARY.md` for vocabulary is not this skill. This skill is for changing the model, not just consuming it.
+Actively sharpen the project's domain model as you plan. Challenge terms, invent edge-case scenarios, and settle the concepts the spec and tickets depend on. This skill is optional; skip it when the requirement is simple or the terms are already clear.
 
-## One glossary at the repository root
+## What to explore
 
-Maintain one `GLOSSARY.md` at the repository root. Do not create any other glossary or decision files.
+- Entities, relationships, rules, and boundaries that the requirement depends on.
+- Terms that are vague, overloaded, or in conflict with how the project already uses them.
+- Concrete scenarios that probe edge cases and force the user to be precise about boundaries between concepts.
 
-Create `GLOSSARY.md` lazily when the first term is resolved. Use the format in [GLOSSARY-FORMAT.md](./GLOSSARY-FORMAT.md).
+## Where the results go
 
-Each entry is limited to a one or two sentence definition plus an `_Avoid_` list:
-
-- A one or two sentence definition of what the term is.
-- An `_Avoid_` line listing the synonyms and near-misses the project must not use.
-
-The glossary is a lint target. Keep each entry short, canonical, and stable enough for a term check to enforce. Never write specs, implementation details, or meeting notes into `GLOSSARY.md`. It is a glossary and nothing else.
+- Put resolved terms and rules into the current spec issue through `/to-spec`, or keep them in the conversation when no spec issue exists.
+- Reference the project's existing main document, `ARCHITECTURE.md` at the repository root, or another authoritative source the user names for existing terminology and architecture constraints.
+- Do not create `GLOSSARY.md`, ADRs or `docs/adr/`, `docs/agents/`, or any other long-term domain document.
+- If no authoritative source exists, do not invent one. Record only what the user confirms for the current spec.
 
 ## During the session
 
-### Challenge against the glossary
+### Challenge existing language
 
-When the user uses a term that conflicts with the existing language in `GLOSSARY.md`, call it out immediately. "Your glossary defines 'cancellation' as X, but you seem to mean Y. Which is it?"
+When the user uses a term that conflicts with an existing authoritative source, call it out immediately. "The project defines 'cancellation' as X, but you seem to mean Y. Which is it?"
 
 ### Sharpen fuzzy language
 
@@ -42,6 +42,6 @@ When domain relationships are being discussed, stress-test them with specific sc
 
 When the user states how something works, check whether the code agrees. If you find a contradiction, surface it: "Your code cancels entire Orders, but you just said partial cancellation is possible. Which is right?"
 
-### Update GLOSSARY.md inline
+### Hand the result to planning
 
-When a term is resolved, update `GLOSSARY.md` right there. Do not batch these up. Capture terms as they happen.
+When the analysis settles, carry the resolved terms, rules, and boundaries into `/to-spec` and `/to-tickets`. Do not turn the analysis into a separate document.
